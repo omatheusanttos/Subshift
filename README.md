@@ -1,3 +1,4 @@
+<img width="1024" height="270" alt="image" src="https://github.com/user-attachments/assets/244fc2b8-0756-4448-9176-379107a0b5de" />
 
 # 🔍 Subshift – Subdomain & DNS Recon Pipeline  
 **Ferramenta de Reconhecimento Automatizado usando Subfinder + DNSX**
