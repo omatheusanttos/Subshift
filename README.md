@@ -8,8 +8,47 @@ O objetivo principal é **criar um pipeline simples, estável e altamente organi
 
 ---
 
+## 🚀 Instalação
+
+### 🐧 Instalação no Linux
+```bash
+sudo apt update
+sudo apt install golang python3 -y
+
+go install github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
+go install github.com/projectdiscovery/dnsx/cmd/dnsx@latest
+
+echo 'export PATH="$PATH:$HOME/go/bin"' >> ~/.bashrc
+source ~/.bashrc
+
+```
+
+
+### 🪟 Instalação no Windows
+```bash
+winget install -e --id GoLang.Go
+go version -> Verifique a instalação do GO
+
+go install github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
+go install github.com/projectdiscovery/dnsx/cmd/dnsx@latest
+
+Caso o PATH não esteja configurado -> setx PATH "%PATH%;%USERPROFILE%\go\bin"
+
+```
+---
+### 🧪 Como Usar
+
+#### Execução simples:
+```bash
+python3 subshift.py -d dominio.com
+```
+
+
+
+
+
 ## ✨ Resumo do que a ferramenta faz
-✔ Descoberta de subdomínios
+✔ Descoberta de subdomínios\
 ✔ Resolução DNS completa  
 ✔ Geração de resultados em **arquivos .txt organizados por domínio**  
 ✔ Comparação automática com resultados anteriores (**baseline**)  
@@ -17,13 +56,7 @@ O objetivo principal é **criar um pipeline simples, estável e altamente organi
 ✔ Saída limpa, organizada e ideal para análises, reports e auditorias  
 
 ---
-
-## 🛠 Tecnologias Utilizadas
-- **Subfinder**
-- **DNSX**  
-- **Python 3**  
-
----
+ 
 
 ## 🧠 Como o Pipeline Funciona
 Fluxo completo:
@@ -58,43 +91,6 @@ Resultados/
     ├── relacao_dominio.com.txt
 ```
 
----
-
-## 🚀 Instalação
-
-### 1. Instale as dependências
-```bash
-go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
-go install -v github.com/projectdiscovery/dnsx/cmd/dnsx@latest
-```
-
-Adicionar ao PATH:
-```bash
-export PATH=$PATH:~/go/bin
-```
-
-### 2. Clone o repositório
-```bash
-git clone https://github.com/omatheusanttos/Subshift
-cd super-script
-```
-
----
-
-## 🧪 Como Usar
-
-### Execução simples:
-```bash
-python3 subshift.py -d dominio.com
-```
-
-Exemplo:
-```bash
-python3 subshift.py -d tesla.com
-```
-
----
-
 ## 📊 Exemplo de Output
 
 ```
@@ -118,3 +114,4 @@ python3 subshift.py -d tesla.com
 - DNSX — https://github.com/projectdiscovery
 - Python 3  
 - Desenvolvido por: **omatheusanttos**  
+
