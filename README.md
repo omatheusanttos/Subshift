@@ -10,17 +10,18 @@ O objetivo principal é **criar um pipeline simples, estável e altamente organi
 
 ## 🚀 Instalação
 
-### 🐧 Instalação no Linux
+### 🐧 Instalação no Linux (instalador)
 ```bash
-sudo apt update
-sudo apt install golang python3 -y
+git clone https://github.com/omatheusanttos/Subshift.git
+cd Subshift
 
-go install github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
-go install github.com/projectdiscovery/dnsx/cmd/dnsx@latest
+chmod +x install_subshift.sh
+./install_subshift.sh
 
-echo 'export PATH="$PATH:$HOME/go/bin"' >> ~/.bashrc
-source ~/.bashrc
-
+# Verificar instalação
+go version
+$HOME/go/bin/subfinder -version
+$HOME/go/bin/dnsx -version
 ```
 
 
