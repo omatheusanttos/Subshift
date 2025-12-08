@@ -1,4 +1,3 @@
-<img width="1024" height="270" alt="image" src="https://github.com/user-attachments/assets/24650d68-dfb6-405d-b12a-a0dfbf080ed2" />
 
 # 🔍 Subshift – Subdomain & DNS Recon Pipeline  
 **Ferramenta de Reconhecimento Automatizado usando Subfinder + DNSX**
@@ -37,15 +36,62 @@ Caso o PATH não esteja configurado -> setx PATH "%PATH%;%USERPROFILE%\go\bin"
 
 ```
 ---
-### 🧪 Como Usar
+## 🧪 Como Usar
 
 #### Execução simples:
+
 ```bash
-python3 subshift.py -d dominio.com
+python3 subshift.py -d hackerone.com
+
+           _         _     _  __ _
+          | |       | |   (_)/ _| |
+ ___ _   _| |__  ___| |__  _| |_| |_
+/ __| | | | '_ \/ __| '_ \| |  _| __|
+\__ \ |_| | |_) \__ \ | | | | | | |_
+|___/\__,_|_.__/|___/_| |_|_|_|  \__|
+
+[RUN] Iniciando scan em: hackerone.com (Aguarde...)
+[DEBUG] Executando pipeline...
+[FIM] Tempo: 14.97s | Resultados brutos: 24
+
+==================================================
+ RELATÓRIO DE MUDANÇAS: hackerone.com
+==================================================
+  [!] Subdomínios: 24 novos, 0 removidos.
+
+    [+] Novos Subdomínios (24):
+      + 3d.hackerone.com
+      + a.ns.hackerone.com
+      + api.hackerone.com
+      + apis.hackerone.com
+      + b.ns.hackerone.com
+      + design.hackerone.com
+      + docs.hackerone.com
+      + email.hackerone.com
+      + events.hackerone.com
+      + go.hackerone.com
+      + gslink.hackerone.com
+      + info.hackerone.com
+      + links.hackerone.com
+      + mta-sts.forwarding.hackerone.com
+      + mta-sts.hackerone.com
+      + mta-sts.managed.hackerone.com
+      + ns.hackerone.com
+      + o1.email.hackerone.com
+      + o2.email.hackerone.com
+      + o3.email.hackerone.com
+      ... e mais 4
 ```
+## 📂 Estrutura de Pastas
 
-
-
+```
+Resultados/
+└── hackerone.com/
+    ├── subdominios_dominio.com.txt
+    ├── ips_dominio.com.txt
+    ├── cnames_dominio.com.txt
+    ├── relacao_dominio.com.txt
+```
 
 
 ## ✨ Resumo do que a ferramenta faz
@@ -81,26 +127,6 @@ Fluxo completo:
 
 ---
 
-## 📂 Estrutura de Pastas
-
-```
-Resultados/
-└── dominio.com/
-    ├── subdominios_dominio.com.txt
-    ├── ips_dominio.com.txt
-    ├── cnames_dominio.com.txt
-    ├── relacao_dominio.com.txt
-```
-
-## 📊 Exemplo de Output
-
-```
-[!] Subdomínios: 5 novos, 0 removidos
-[!] IPs Únicos: 3 novos, 1 removido
-[+] CNAMEs: Nenhuma mudança
-```
-
----
 
 ## 📌 Mudanças Futuras  
 - [ ] CSV export  
