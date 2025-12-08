@@ -1,2 +1,120 @@
-# Subshift
-Juntando algumas ferramentas de recon que gosto.
+
+# 🔍 Subshift – Subdomain & DNS Recon Pipeline  
+**Ferramenta de Reconhecimento Automatizado usando Subfinder + DNSX**
+
+`Subshift` é uma ferramenta desenvolvida para ajudar profissionais de segurança, analistas de redes, equipes de infraestrutura e pesquisadores que precisam consultar subdomínios, resolver registros DNS e manter um histórico organizado das descobertas.  
+
+O objetivo principal é **criar um pipeline simples, estável e altamente organizado** para gerar arquivos `.txt` limpos e estruturados, facilitando análises posteriores, correlações e diffs ao longo do tempo.
+
+---
+
+## ✨ Resumo do que a ferramenta faz
+✔ Descoberta de subdomínios
+✔ Resolução DNS completa  
+✔ Geração de resultados em **arquivos .txt organizados por domínio**  
+✔ Comparação automática com resultados anteriores (**baseline**)  
+✔ Detecção de mudanças: novos hosts, novos IPs, novos CNAMEs    
+✔ Saída limpa, organizada e ideal para análises, reports e auditorias  
+
+---
+
+## 🛠 Tecnologias Utilizadas
+- **Subfinder**
+- **DNSX**  
+- **Python 3**  
+
+---
+
+## 🧠 Como o Pipeline Funciona
+Fluxo completo:
+
+```
+[Subfinder] → lista de subdomínios  
+     │  
+     ▼  
+[DNSX] → resolução DNS  
+     │  
+     ▼  
+[Python] → organização e comparação  
+     │  
+     ├── subdominios.txt  
+     ├── ips.txt  
+     ├── cnames.txt  
+     ├── relacao.txt  
+     ▼  
+[Baseline] → comparação automática
+```
+
+---
+
+## 📂 Estrutura de Pastas
+
+```
+Resultados/
+└── dominio.com/
+    ├── subdominios_dominio.com.txt
+    ├── ips_dominio.com.txt
+    ├── cnames_dominio.com.txt
+    ├── relacao_dominio.com.txt
+```
+
+---
+
+## 🚀 Instalação
+
+### 1. Instale as dependências
+```bash
+go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
+go install -v github.com/projectdiscovery/dnsx/cmd/dnsx@latest
+```
+
+Adicionar ao PATH:
+```bash
+export PATH=$PATH:~/go/bin
+```
+
+### 2. Clone o repositório
+```bash
+git clone https://github.com/omatheusanttos/Subshift
+cd super-script
+```
+
+---
+
+## 🧪 Como Usar
+
+### Execução simples:
+```bash
+python3 subshift.py -d dominio.com
+```
+
+Exemplo:
+```bash
+python3 subshift.py -d tesla.com
+```
+
+---
+
+## 📊 Exemplo de Output
+
+```
+[!] Subdomínios: 5 novos, 0 removidos
+[!] IPs Únicos: 3 novos, 1 removido
+[+] CNAMEs: Nenhuma mudança
+```
+
+---
+
+## 📌 Mudanças Futuras  
+- [ ] CSV export  
+- [ ] Relatório HTML  
+- [ ] Dashboard em Flask  
+- [ ] Execução paralela  
+
+---
+
+## 🤝 Créditos
+- Subfinder — https://github.com/projectdiscovery  
+- DNSX — https://github.com/projectdiscovery
+- Python 3  
+- Desenvolvido por: **omatheusanttos**  
